@@ -1,0 +1,47 @@
+Todos los resultados presentados en esta sección fueron generados a partir de la ejecución de los programas de ordenamiento y multiplicación de matrices, utilizando scripts automáticos que procesan los datos de medición y generan las gráficas correspondientes.
+
+Para facilitar la verificación independiente, las figuras mostradas se encuentran disponibles en las siguientes rutas de proyecto:
+\begin{itemize}
+    \item \texttt{code/sorting/data/plots/}
+    \item \texttt{code/matrix\_multiplication/data/plots/}
+\end{itemize}
+
+Los experimentos de ordenamiento se realizaron sobre distintos tamaños y patrones de arreglos (aleatorio, casi ordenado y reverso). Las métricas principales consideradas fueron tiempo de ejecución y consumo de memoria.
+
+En la Figura~\ref{fig:sorting_time_memory}, se presentan los resultados resumidos obtenidos para $n=100\,000$ elementos. Los datos reflejan que, aunque Quick Sort tiene complejidad promedio $\mathcal{O}(n \log n)$, su desempeño real es más variable que Merge Sort y la función \texttt{sort()} de la STL (el cual no pedía la tarea como tal pero es parte de la librería estandar), probablemente debido a la selección de pivotes y la estructura de los datos. Por otro lado, Selection Sort se mantiene consistente con su complejidad $\mathcal{O}(n^2)$, resultando ser el algoritmo más lento en todos los casos, excepto para conjuntos muy pequeños.
+
+\begin{figure}[H]
+    \centering
+    % Las imágenes se encuentran en: code/sorting/data/plots/
+    \caption{Comparación de tiempo de ejecución y memoria utilizada en algoritmos de ordenamiento para $n=100\,000$.}
+    \label{fig:sorting_time_memory}
+\end{figure}
+
+Para conjuntos muy pequeños, como $n=10$, Selection Sort puede competir con algoritmos más sofisticados debido a la mínima sobrecarga de implementación, tal como se observa en la Figura~\ref{fig:sorting_time_memory2}.
+
+En términos de memoria, los resultados muestran un consumo similar entre todos los algoritmos, indicando que las diferencias de rendimiento se deben principalmente a la eficiencia de las operaciones de comparación e intercambio. Un detalle importante, es que la herramienta utilizada para medir la memoria, no indica cuanta se usó como promedio, sino cual fue el maximo uso de memoria en algun momento de la ejecución, es por eso que muchos graficos que muestran el uso de memoria, estos no varian tanto para cada algoritmo, a modo de estudio futuro, puede ser una pregunta de investigación.
+
+Se evaluaron matrices cuadradas de distintos tamaños comparando el método clásico (naive) con Strassen. Las métricas registradas fueron tiempo de ejecución y uso de memoria.
+
+La Figura~\ref{fig:matrix_time_memory} resume estos resultados. Contrario a la expectativa teórica basada en su complejidad asintótica ($\mathcal{O}(n^{2.8074})$), Strassen resultó más lento que el método naive para los tamaños de matrices analizados. Esto evidencia que la eficiencia práctica depende no solo de la complejidad teórica, sino también de factores como la sobrecarga de recursión y la gestión de memoria.
+
+\begin{figure}[H]
+    \centering
+    % Imágenes disponibles en: code/matrix_multiplication/data/plots/
+    \caption{Comparación de tiempo de ejecución y uso de memoria en la multiplicación de matrices de tamaño $512 \times 512$.}
+    \label{fig:matrix_time_memory}
+\end{figure}
+
+Todos los datos de medición se almacenaron en archivos de texto plano:
+\begin{itemize}
+    \item \texttt{code/sorting/data/measurements/mediciones\_sorting.txt}
+    \item \texttt{code/matrix\_multiplication/data/measurements/mediciones\_matrix\_multiplication.txt}
+\end{itemize}
+
+Los gráficos fueron generados automáticamente mediante scripts de Python:
+\begin{itemize}
+    \item \texttt{code/sorting/scripts/plot\_generator.py}
+    \item \texttt{code/matrix\_multiplication/scripts/plot\_generator.py}
+\end{itemize}
+
+Con esto, cualquier investigador puede replicar los experimentos en otra infraestructura ejecutando los scripts sobre los archivos de medición previamente mencionados, asegurando que las visualizaciones correspondan fielmente a los datos generados.

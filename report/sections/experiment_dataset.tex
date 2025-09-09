@@ -1,0 +1,20 @@
+Los casos de prueba fueron generados automáticamente con un script escrito en PYTHON. 
+Sin embargo, debido a implicancias con el tiempo de desarrollo de la tarea, y particularmente el desempeño de mi equipo de trabajo, se tuvo que modificar el tamaños de los datasets de ordenamiento, limitando a un tamaño superior de $10^{5}$ elementos.
+A pesar de esto, se puede asegurar una tendencia de resultados leal respecto a el dataset original, ya que conforman un espacio muestral lo suficientemnte amplio como para construir conclusiones sobre el rendimiento.
+
+Para el análisis de algoritmos de ordenamiento, se generaron arreglos de números enteros con diferentes características:
+\begin{itemize}
+    \item Arreglos aleatorios en dominios reducidos (0-9) y extensos.
+    \item Arreglos con tamaños desde $10$ hasta $10^{5}$ elementos.
+    \item Arreglos ordenados ascendentemente, descendientemente y de manera aleatoria.
+\end{itemize}
+Esta variedad de tamaños y dominios permitió observar la eficiencia de los algoritmos tanto en casos promedio como en situaciones límite.
+
+Las matrices generan los siguientes formatos:
+\begin{itemize}
+    \item Matrices con tamaños desde $2^{4}$ hasta $2^{9}$ elementos.
+    \item Matrices densas (alto porcentaje de valores no nulos).
+    \item Matrices dispersas (mayoritariamente valores cero).
+    \item Matrices diagonales (valores relevantes solo en la diagonal principal).
+\end{itemize}
+Estas matrices fueron utilizadas para comparar el desempeño del método clásico de multiplicación (naive) y el algoritmo de Strassen en diferentes tipos de estructura de datos.

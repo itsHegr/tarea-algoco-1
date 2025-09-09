@@ -1,0 +1,20 @@
+En esta sección se presentan los experimentos realizados para evaluar el desempeño de distintos algoritmos de ordenamiento y de multiplicación de matrices. Se detalla la infraestructura utilizada, los datasets seleccionados, y los parámetros de entrada, con el objetivo de asegurar la reproducibilidad de los resultados, un principio fundamental en la investigación científica computacional.
+
+Los experimentos se realizaron en el siguiente entorno:
+\begin{itemize}
+    \item \textbf{Hardware:} Procesador Intel Core i7, 3.6 GHz, 8 GB RAM, almacenamiento HDD 1Tb..
+    \item \textbf{Software:} Sistema operativo Windows 10 con WSL compilador g++ 9.3.0, Python 3.8 (para análisis y gráficos), y librerías estándar como \texttt{numpy} y \texttt{matplotlib}.
+\end{itemize}
+
+Se realizaron dos tipos de experimentos principales:
+\begin{enumerate}
+    \item \textbf{Algoritmos de Ordenamiento:} Se evaluaron algoritmos clásicos de ordenamiento (naive, mergesort, quicksort, entre otros) sobre arreglos de distintos tamaños y tipos de datos (aleatorios, casi ordenados y reversos). Se midieron los tiempos de ejecución y el consumo de memoria.
+    \item \textbf{Multiplicación de Matrices:} Se comparó la implementación naive y strassen con posibles optimizaciones sobre matrices de tamaño $n \times n$, utilizando matrices con valores enteros aleatorios. Se registraron tiempos de ejecución y consumo de memoria para cada tamaño de matriz.
+\end{enumerate}
+
+Para asegurar la comparabilidad de los resultados:
+\begin{itemize}
+    \item Los arreglos para los algoritmos de ordenamiento se generaron usando valores enteros dentro de un rango definido (por ejemplo, $[0, 10^5]$) y se replicaron múltiples veces para promediar los tiempos de ejecución.
+    \item Las matrices utilizadas para la multiplicación fueron generadas aleatoriamente, garantizando la consistencia de los tamaños y la uniformidad de los datos.
+    \item Todos los experimentos se ejecutaron bajo condiciones controladas, sin procesos adicionales significativos corriendo en paralelo, para minimizar variaciones externas.
+\end{itemize}
